@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const CONFIG = {
         publicKey: "NZVzL0pTrEdtxCor-",
         serviceId: "service_2zqbwko",
-        templateId: "template_5gl88ss",
+        templateId: "template_zlsg7xj",
         toEmail: "markusfeedbacks@gmail.com"
     };
     // =========================================================================
