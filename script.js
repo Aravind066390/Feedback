@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     // 1. PUBLIC KEY -> Found in EmailJS Dashboard: Account > API Keys
-    const PUBLIC_KEY = "3iDRLwwn_yUQ-WlTf";
+    const PUBLIC_KEY = "NZVzL0pTrEdtxCor-";
 
     emailjs.init({
-        publicKey: 3iDRLwwn_yUQ-WlTf
+        publicKey:NZVzL0pTrEdtxCor-
     });
 
     const form = document.getElementById('feedbackForm');
