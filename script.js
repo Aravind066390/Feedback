@@ -3,9 +3,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // CONFIG: Edit ONLY the values in this block, then save
     // =========================================================================
     const CONFIG = {
-        publicKey: "NZVzL0pTrEdtxCor-",
+        publicKey: "clgNUa-d370L-VdzD",
         serviceId: "service_2zqbwko",
-        templateId: "template_zlsg7xj",
+        templateId: "template_5gl88ss",
         toEmail: "markusfeedbacks@gmail.com"
     };
     // =========================================================================
