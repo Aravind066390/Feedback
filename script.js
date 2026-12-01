@@ -1,10 +1,20 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 1. PUBLIC KEY -> Found in EmailJS Dashboard: Account > API Keys
-    const PUBLIC_KEY = "NZVzL0pTrEdtxCor-";
+    // =========================================================================
+    // CONFIG: Edit ONLY the values in this block, then save
+    // =========================================================================
+    const CONFIG = {
+        publicKey: "NZVzL0pTrEdtxCor-",
+        serviceId: "service_2zqbwko",
+        templateId: "template_5gl88ss",
+        toEmail: "markusfeedbacks@gmail.com"
+    };
+    // =========================================================================
 
-    emailjs.init({
-        publicKey:NZVzL0pTrEdtxCor-
-    });
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init({
+            publicKey: CONFIG.publicKey
+        });
+    }
 
     const form = document.getElementById('feedbackForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -42,19 +52,32 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        if (
+            !CONFIG.publicKey || CONFIG.publicKey.startsWith("PASTE_") ||
+            !CONFIG.serviceId || CONFIG.serviceId.startsWith("PASTE_") ||
+            !CONFIG.templateId || CONFIG.templateId.startsWith("PASTE_")
+        ) {
+            showToast('Set publicKey, serviceId, and templateId in CONFIG first.', 'error');
+            return;
+        }
+
         submitBtn.disabled = true;
         submitBtn.textContent = 'Submitting...';
 
         emailjs.send(
-            'YOUR_SERVICE_ID',    // 2. SERVICE ID -> Found in Dashboard: Email Services
-            'YOUR_TEMPLATE_ID',   // 3. TEMPLATE ID -> Found in Dashboard: Email Templates
+            CONFIG.serviceId,
+            CONFIG.templateId,
             {
                 from_name: name,
                 from_email: email,
+                to_email: CONFIG.toEmail,
                 message: message
+            },
+            {
+                publicKey: CONFIG.publicKey
             }
         ).then(
-            function(response) {
+            function() {
                 showToast('Feedback submitted successfully!');
                 form.reset();
             },
