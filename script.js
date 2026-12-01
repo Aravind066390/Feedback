@@ -1,14 +1,10 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // 1. PUBLIC KEY -> Found in EmailJS Dashboard: Account > API Keys
     const PUBLIC_KEY = "3iDRLwwn_yUQ-WlTf";
 
-    // Supports both EmailJS v4 (object) and v3 (string)
-    if (typeof emailjs !== 'undefined') {
-        try {
-            emailjs.init({ publicKey: PUBLIC_KEY });
-        } catch (_) {
-            emailjs.init(PUBLIC_KEY);
-        }
-    }
+    emailjs.init({
+        publicKey: 3iDRLwwn_yUQ-WlTf
+    });
 
     const form = document.getElementById('feedbackForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -50,8 +46,8 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.textContent = 'Submitting...';
 
         emailjs.send(
-            'service_2zqbwko',
-            'template_5gl88ss',
+            'YOUR_SERVICE_ID',    // 2. SERVICE ID -> Found in Dashboard: Email Services
+            'YOUR_TEMPLATE_ID',   // 3. TEMPLATE ID -> Found in Dashboard: Email Templates
             {
                 from_name: name,
                 from_email: email,
